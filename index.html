@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amir's Tennis Journey: An Explorable Explanation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); }
+    .card-glow { box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+    .chart-container { position: relative; min-height: 250px; max-height: 400px; margin-bottom: 1rem; width: 100%; }
+    .slider-thumb::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; background: #3b82f6; border-radius: 50%; cursor: pointer; border: 2px solid white; }
+    .slider-thumb::-moz-range-thumb { width: 20px; height: 20px; background: #3b82f6; border-radius: 50%; cursor: pointer; border: 2px solid white; }
+    .tab-btn.active { background: #3b82f6; color: white; border-color: #3b82f6; }
+    .tab-btn:not(.active) { background: #1e293b; color: #94a3b8; border-color: #334155; }
+    .tab-btn:hover:not(.active) { background: #334155; }
+    .symptom-bar { transition: width 0.5s ease; }
+    .node-circle { transition: all 0.3s ease; }
+    .node-circle:hover { filter: brightness(1.2); transform: scale(1.05); }
+    @media (max-width: 768px) { .chart-container { min-height: 200px; max-height: 300px; } }
+    .scenario-card { transition: all 0.2s ease; }
+    .scenario-card:hover { transform: translateY(-2px); }
+    .value-display { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+  <div class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <!-- Header -->
+    <div class="text-center space-y-2">
+      <h1 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">🎾 Amir's Tennis Journey</h1>
+      <p class="text-gray-400 text-sm md:text-base max-w-2xl mx-auto">An interactive simulation exploring the mind-body system of a young athlete under pressure</p>
+    </div>
+
+    <!-- Hook Section -->
+    <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-6 card-glow text-center">
+      <p class="text-lg md:text-xl font-medium text-cyan-300">"What if your body started sending signals your mind couldn't ignore?"</p>
+      <p class="text-gray-400 mt-2 text-sm">Adjust the parameters below to explore how physical, emotional, and social factors interact in Amir's experience. Watch how small changes can cascade into big outcomes.</p>
+    </div>
+
+    <!-- Main Simulation Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Left Column: Control Panel -->
+      <div class="space-y-4">
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 card-glow">
+          <h2 class="text-lg font-semibold mb-3 flex items-center gap-2"><span class="text-blue-400">⚙️</span> Physical Parameters</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="flex justify-between text-sm text-gray-300 mb-1">Heat Stress <span id="heatValue" class="text-blue-400 font-mono value-display">40%</span></label>
+              <input type="range" id="heatSlider" min="0" max="100" value="40" class="w-full slider-thumb accent-blue-500" />
+            </div>
+            <div>
+              <label class="flex justify-between text-sm text-gray-300 mb-1">Energy/Fuel Level <span id="fuelValue" class="text-blue-400 font-mono value-display">65%</span></label>
+              <input type="range" id="fuelSlider" min="0" max="100" value="65" class="w-full slider-thumb accent-cyan-500" />
+            </div>
+            <div>
+              <label class="flex justify-between text-sm text-gray-300 mb-1">Sleep Quality <span id="sleepValue" class="text-blue-400 font-mono value-display">55%</span></label>
+              <input type="range" id="sleepSlider" min="0" max="100" value="55" class="w-full slider-thumb accent-purple-500" />
+            </div>
+            <div>
+              <label class="flex justify-between text-sm text-gray-300 mb-1">Training Load <span id="loadValue" class="text-blue-400 font-mono value-display">70%</span></label>
+              <input type="range" id="loadSlider" min="0" max="100" value="70" class="w-full slider-thumb accent-orange-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 card-glow">
+          <h2 class="text-lg font-semibold mb-3 flex items-center gap-2"><span class="text-emerald-400">🧠</span> Psychological Factors</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="flex justify-between text-sm text-gray-300 mb-1">Performance Pressure <span id="pressureValue" class="text-blue-400 font-mono value-display">75%</span></label>
+              <input type="range" id="pressureSlider" min="0" max="100" value="75" class="w-full slider-thumb accent-red-500" />
+            </div>
+            <div>
+              <label class="flex justify-between text-sm text-gray-300 mb-1">Emotional Suppression <span id="suppressValue" class="text-blue-400 font-mono value-display">80%</span></label>
+              <input type="range" id="suppressSlider" min="0" max="100" value="80" class="w-full slider-thumb accent-pink-500" />
+            </div>
+            <div>
+              <label class="flex justify-between text-sm text-gray-300 mb-1">Family Overprotection <span id="protectValue" class="text-blue-400 font-mono value-display">65%</span></label>
+              <input type="range" id="protectSlider" min="0" max="100" value="65" class="w-full slider-thumb accent-yellow-500" />
+            </div>
+            <div>
+              <label class="flex justify-between text-sm text-gray-300 mb-1">Self-Worth from Tennis <span id="worthValue" class="text-blue-400 font-mono value-display">85%</span></label>
+              <input type="range" id="worthSlider" min="0" max="100" value="85" class="w-full slider-thumb accent-violet-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Scenario Quick-Set Buttons -->
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 card-glow">
+          <h2 class="text-lg font-semibold mb-3 flex items-center gap-2"><span class="text-amber-400">🎯</span> Quick Scenarios</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="setScenario('default')" class="scenario-card text-xs bg-slate-700/60 hover:bg-slate-700 border border-slate-600 rounded-lg p-2 text-gray-300">Current State</button>
+            <button onclick="setScenario('heat')" class="scenario-card text-xs bg-slate-700/60 hover:bg-slate-700 border border-slate-600 rounded-lg p-2 text-gray-300">Hot Match Day</button>
+            <button onclick="setScenario('rested')" class="scenario-card text-xs bg-slate-700/60 hover:bg-slate-700 border border-slate-600 rounded-lg p-2 text-gray-300">Well-Rested</button>
+            <button onclick="setScenario('crisis')" class="scenario-card text-xs bg-slate-700/60 hover:bg-slate-700 border border-slate-600 rounded-lg p-2 text-gray-300">Full Crisis</button>
+            <button onclick="setScenario('recovery')" class="scenario-card text-xs bg-slate-700/60 hover:bg-slate-700 border border-slate-600 rounded-lg p-2 text-gray-300">Recovery Path</button>
+            <button onclick="setScenario('overprotect')" class="scenario-card text-xs bg-slate-700/60 hover:bg-slate-700 border border-slate-600 rounded-lg p-2 text-gray-300">Overprotection</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Column: Output Visualization -->
+      <div class="space-y-4">
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 card-glow">
+          <h2 class="text-lg font-semibold mb-3 flex items-center gap-2"><span class="text-rose-400">📊</span> Symptom & Performance Dashboard</h2>
+          <!-- Symptom Bars -->
+          <div class="space-y-3">
+            <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>Panic Risk</span><span id="panicText" class="font-mono value-display">42%</span></div><div class="w-full bg-slate-700 rounded-full h-3"><div id="panicBar" class="symptom-bar bg-red-500 h-3 rounded-full" style="width:42%"></div></div></div>
+            <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>Physical Symptoms</span><span id="physText" class="font-mono value-display">38%</span></div><div class="w-full bg-slate-700 rounded-full h-3"><div id="physBar" class="symptom-bar bg-orange-500 h-3 rounded-full" style="width:38%"></div></div></div>
+            <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>Performance Level</span><span id="perfText" class="font-mono value-display">58%</span></div><div class="w-full bg-slate-700 rounded-full h-3"><div id="perfBar" class="symptom-bar bg-emerald-500 h-3 rounded-full" style="width:58%"></div></div></div>
+            <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>Emotional Distress</span><span id="distressText" class="font-mono value-display">65%</span></div><div class="w-full bg-slate-700 rounded-full h-3"><div id="distressBar" class="symptom-bar bg-purple-500 h-3 rounded-full" style="width:65%"></div></div></div>
+            <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>Self-Efficacy</span><span id="efficacyText" class="font-mono value-display">40%</span></div><div class="w-full bg-slate-700 rounded-full h-3"><div id="efficacyBar" class="symptom-bar bg-cyan-500 h-3 rounded-full" style="width:40%"></div></div></div>
+          </div>
+          <div class="mt-4 text-xs text-gray-500 text-center">Drag sliders to see real-time changes. Values update automatically.</div>
+        </div>
+
+        <!-- Cycle Diagram -->
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 card-glow">
+          <h2 class="text-lg font-semibold mb-3 flex items-center gap-2"><span class="text-teal-400">🔄</span> The Maintaining Cycle</h2>
+          <div class="flex flex-col items-center text-xs space-y-1">
+            <div class="bg-slate-700/80 px-3 py-2 rounded-lg border border-slate-600 text-center w-full"><span class="text-amber-300">Trigger:</span> Match pressure + body sensations</div>
+            <div class="text-gray-500">↓</div>
+            <div class="bg-slate-700/80 px-3 py-2 rounded-lg border border-slate-600 text-center w-full"><span class="text-red-300">Thought:</span> "I'll collapse again. I can't handle this."</div>
+            <div class="text-gray-500">↓</div>
+            <div class="bg-slate-700/80 px-3 py-2 rounded-lg border border-slate-600 text-center w-full"><span class="text-purple-300">Emotion:</span> Panic, shame, numbness</div>
+            <div class="text-gray-500">↓</div>
+            <div class="bg-slate-700/80 px-3 py-2 rounded-lg border border-slate-600 text-center w-full"><span class="text-cyan-300">Behavior:</span> Hide symptoms, withdraw, push through</div>
+            <div class="text-gray-500">↓</div>
+            <div class="bg-slate-700/80 px-3 py-2 rounded-lg border border-slate-600 text-center w-full"><span class="text-rose-300">Outcome:</span> Poor performance + more fear</div>
+            <div class="text-gray-500">↻ Reinforces belief: "I am weak"</div>
+          </div>
+          <div class="mt-3 text-xs text-gray-500 text-center">This cycle maintains itself. Breaking any link can create recovery.</div>
+        </div>
+      </div>
+
+      <!-- Right Column: Charts -->
+      <div class="space-y-4">
+        <!-- Chart Tabs -->
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 card-glow">
+          <div class="flex gap-1 mb-3">
+            <button id="tabRadar" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition" onclick="switchChart('radar')">🔵 Radar</button>
+            <button id="tabBar" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition" onclick="switchChart('bar')">🟠 Bar</button>
+            <button id="tabDoughnut" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition" onclick="switchChart('doughnut')">🟣 Pie</button>
+          </div>
+          <div id="chartArea" class="chart-container" style="min-height:250px;max-height:350px;">
+            <canvas id="mainChart"></canvas>
+          </div>
+          <div class="text-xs text-gray-500 mt-1 text-center">Click tabs to change chart type. Data reflects current slider settings.</div>
+        </div>
+
+        <!-- Risk Indicator -->
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 card-glow">
+          <h2 class="text-lg font-semibold mb-2 flex items-center gap-2"><span class="text-yellow-400">⚠️</span> Collapse Risk Score</h2>
+          <div class="flex items-center gap-4">
+            <div id="riskIndicator" class="text-3xl font-bold text-red-400 value-display">55%</div>
+            <div class="flex-1 bg-slate-700 rounded-full h-4"><div id="riskBar" class="bg-gradient-to-r from-yellow-500 to-red-600 h-4 rounded-full transition-all duration-300" style="width:55%"></div></div>
+          </div>
+          <div id="riskLabel" class="text-xs text-gray-400 mt-1">Moderate - Watch heat and energy levels</div>
+        </div>
+
+        <!-- Quick Insight -->
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-3 card-glow">
+          <h2 class="text-sm font-semibold text-gray-300 mb-1">💡 Key Insight</h2>
+          <p id="insightText" class="text-xs text-gray-400">When physical load exceeds recovery capacity, the body sends emergency signals. Amir's system is trying to protect him.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom: Schema Modes Visualization -->
+    <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 card-glow">
+      <h2 class="text-lg font-semibold mb-3 flex items-center gap-2"><span class="text-indigo-400">🧩</span> Schema Modes at Play</h2>
+      <p class="text-xs text-gray-400 mb-3">Amir switches between these internal "modes." The larger circles are more active currently.</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-slate-700/50 rounded-xl p-3 text-center border border-slate-600">
+          <div class="w-12 h-12 bg-red-500/30 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">😰</div>
+          <div class="text-xs font-medium text-gray-200">Vulnerable Child</div>
+          <div class="text-[10px] text-gray-400">Scared, fragile, alone</div>
+          <div class="mt-1 bg-slate-600 rounded-full h-1.5"><div class="bg-red-500 h-1.5 rounded-full" style="width:75%"></div></div>
+        </div>
+        <div class="bg-slate-700/50 rounded-xl p-3 text-center border border-slate-600">
+          <div class="w-12 h-12 bg-gray-500/30 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">😐</div>
+          <div class="text-xs font-medium text-gray-200">Detached Protector</div>
+          <div class="text-[10px] text-gray-400">Numb, intellectual, flat</div>
+          <div class="mt-1 bg-slate-600 rounded-full h-1.5"><div class="bg-gray-400 h-1.5 rounded-full" style="width:90%"></div></div>
+        </div>
+        <div class="bg-slate-700/50 rounded-xl p-3 text-center border border-slate-600">
+          <div class="w-12 h-12 bg-yellow-500/30 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">😶</div>
+          <div class="text-xs font-medium text-gray-200">Compliant Surrender</div>
+          <div class="text-[10px] text-gray-400">Obeys, doesn't protest</div>
+          <div class="mt-1 bg-slate-600 rounded-full h-1.5"><div class="bg-yellow-500 h-1.5 rounded-full" style="width:80%"></div></div>
+        </div>
+        <div class="bg-slate-700/50 rounded-xl p-3 text-center border border-slate-600">
+          <div class="w-12 h-12 bg-red-800/30 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">👹</div>
+          <div class="text-xs font-medium text-gray-200">Punitive Parent</div>
+          <div class="text-[10px] text-gray-400">"Be tough. Don't fail."</div>
+          <div class="mt-1 bg-slate-600 rounded-full h-1.5"><div class="bg-red-700 h-1.5 rounded-full" style="width:70%"></div></div>
+        </div>
+        <div class="bg-slate-700/50 rounded-xl p-3 text-center border border-slate-600">
+          <div class="w-12 h-12 bg-emerald-500/30 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">🧑‍⚕️</div>
+          <div class="text-xs font-medium text-gray-200">Healthy Adult</div>
+          <div class="text-[10px] text-gray-400">Self-aware, balanced</div>
+          <div class="mt-1 bg-slate-600 rounded-full h-1.5"><div class="bg-emerald-500 h-1.5 rounded-full" style="width:25%"></div></div>
+        </div>
+        <div class="bg-slate-700/50 rounded-xl p-3 text-center border border-slate-600">
+          <div class="w-12 h-12 bg-cyan-500/30 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">🤝</div>
+          <div class="text-xs font-medium text-gray-200">Overprotected Child</div>
+          <div class="text-[10px] text-gray-400">Rescued, dependent</div>
+          <div class="mt-1 bg-slate-600 rounded-full h-1.5"><div class="bg-cyan-500 h-1.5 rounded-full" style="width:65%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center text-xs text-gray-600 border-t border-slate-700/50 pt-4 mt-2">
+      Based on CBT, Schema Therapy, and Sports Medicine formulations. Adjust sliders to explore how the system responds.
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    "use strict";
+
+    // --- DOM refs ---
+    const sliders = {
+      heat: document.getElementById('heatSlider'),
+      fuel: document.getElementById('fuelSlider'),
+      sleep: document.getElementById('sleepSlider'),
+      load: document.getElementById('loadSlider'),
+      pressure: document.getElementById('pressureSlider'),
+      suppress: document.getElementById('suppressSlider'),
+      protect: document.getElementById('protectSlider'),
+      worth: document.getElementById('worthSlider')
+    };
+
+    const displays = {
+      heat: document.getElementById('heatValue'),
+      fuel: document.getElementById('fuelValue'),
+      sleep: document.getElementById('sleepValue'),
+      load: document.getElementById('loadValue'),
+      pressure: document.getElementById('pressureValue'),
+      suppress: document.getElementById('suppressValue'),
+      protect: document.getElementById('protectValue'),
+      worth: document.getElementById('worthValue')
+    };
+
+    const symptomBars = {
+      panic: document.getElementById('panicBar'),
+      phys: document.getElementById('physBar'),
+      perf: document.getElementById('perfBar'),
+      distress: document.getElementById('distressBar'),
+      efficacy: document.getElementById('efficacyBar')
+    };
+
+    const symptomTexts = {
+      panic: document.getElementById('panicText'),
+      phys: document.getElementById('physText'),
+      perf: document.getElementById('perfText'),
+      distress: document.getElementById('distressText'),
+      efficacy: document.getElementById('efficacyText')
+    };
+
+    const riskBar = document.getElementById('riskBar');
+    const riskIndicator = document.getElementById('riskIndicator');
+    const riskLabel = document.getElementById('riskLabel');
+    const insightText = document.getElementById('insightText');
+
+    // Canvas
+    const canvas = document.getElementById('mainChart');
+    let chartInstance = null;
+    let currentChartType = 'radar';
+
+    // --- Core calculation function ---
+    function computeOutcomes() {
+      try {
+        const heat = parseFloat(sliders.heat.value) || 0;
+        const fuel = parseFloat(sliders.fuel.value) || 0;
+        const sleep = parseFloat(sliders.sleep.value) || 0;
+        const load = parseFloat(sliders.load.value) || 0;
+        const pressure = parseFloat(sliders.pressure.value) || 0;
+        const suppress = parseFloat(sliders.suppress.value) || 0;
+        const protect = parseFloat(sliders.protect.value) || 0;
+        const worth = parseFloat(sliders.worth.value) || 0;
+
+        // Update displays
+        displays.heat.textContent = heat + '%';
+        displays.fuel.textContent = fuel + '%';
+        displays.sleep.textContent = sleep + '%';
+        displays.load.textContent = load + '%';
+        displays.pressure.textContent = pressure + '%';
+        displays.suppress.textContent = suppress + '%';
+        displays.protect.textContent = protect + '%';
+        displays.worth.textContent = worth + '%';
+
+        // Physical vulnerability
+        const lowFuel = Math.max(0, 100 - fuel);
+        const lowSleep = Math.max(0, 100 - sleep);
+        const physicalVuln = Math.min(100, (heat * 0.3) + (lowFuel * 0.25) + (lowSleep * 0.2) + (load * 0.25));
+        
+        // Psychological stress
+        const psychStress = Math.min(100, (pressure * 0.3) + (suppress * 0.25) + (protect * 0.15) + (worth * 0.3));
+        
+        // Panic risk: physical + psychological + specific triggers
+        const panicRisk = Math.min(100, (physicalVuln * 0.4) + (psychStress * 0.4) + (suppress * 0.2));
+        
+        // Physical symptoms
+        const physSymptoms = Math.min(100, (physicalVuln * 0.5) + (psychStress * 0.3) + (Math.max(0, heat - 60) * 0.2));
+        
+        // Performance: inverse of combined stressors
+        const basePerf = 100 - ((physicalVuln * 0.3) + (psychStress * 0.3) + (Math.max(0, load - 60) * 0.2) + (Math.max(0, pressure - 50) * 0.2));
+        const perf = Math.max(0, Math.min(100, basePerf));
+        
+        // Emotional distress
+        const distress = Math.min(100, (psychStress * 0.5) + (panicRisk * 0.3) + (Math.max(0, 100 - sleep) * 0.2));
+        
+        // Self-efficacy: inverse of panic + pressure + protect
+        const baseEff = 100 - ((panicRisk * 0.35) + (pressure * 0.25) + (protect * 0.2) + (worth * 0.2));
+        const efficacy = Math.max(0, Math.min(100, baseEff));
+        
+        // Collapse risk
+        const collapseRisk = Math.min(100, (physicalVuln * 0.3) + (panicRisk * 0.3) + (Math.max(0, 100 - efficacy) * 0.2) + (Math.max(0, load - 50) * 0.2));
+        
+        // Update bars
+        const panicPct = Math.round(panicRisk);
+        const physPct = Math.round(physSymptoms);
+        const perfPct = Math.round(perf);
+        const distressPct = Math.round(distress);
+        const effPct = Math.round(efficacy);
+        const riskPct = Math.round(collapseRisk);
+        
+        symptomBars.panic.style.width = panicPct + '%';
+        symptomBars.phys.style.width = physPct + '%';
+        symptomBars.perf.style.width = perfPct + '%';
+        symptomBars.distress.style.width = distressPct + '%';
+        symptomBars.efficacy.style.width = effPct + '%';
+        
+        symptomTexts.panic.textContent = panicPct + '%';
+        symptomTexts.phys.textContent = physPct + '%';
+        symptomTexts.perf.textContent = perfPct + '%';
+        symptomTexts.distress.textContent = distressPct + '%';
+        symptomTexts.efficacy.textContent = effPct + '%';
+        
+        riskBar.style.width = riskPct + '%';
+        riskIndicator.textContent = riskPct + '%';
+        
+        // Risk label
+        if (riskPct >= 75) {
+          riskLabel.textContent = 'High - Immediate intervention needed';
+          riskBar.className = 'bg-gradient-to-r from-red-500 to-red-700 h-4 rounded-full transition-all duration-300';
+        } else if (riskPct >= 45) {
+          riskLabel.textContent = 'Moderate - Watch heat and energy levels';
+          riskBar.className = 'bg-gradient-to-r from-yellow-500 to-red-500 h-4 rounded-full transition-all duration-300';
+        } else {
+          riskLabel.textContent = 'Low - Maintain good habits';
+          riskBar.className = 'bg-gradient-to-r from-green-500 to-emerald-500 h-4 rounded-full transition-all duration-300';
+        }
+        
+        // Insight text
+        let insight = '';
+        if (panicRisk > 70) insight = 'Panic risk is very high. The body is in alarm mode. Immediate grounding and safety planning needed.';
+        else if (physicalVuln > 65) insight = 'Physical vulnerability is high. Consider cooling, hydration, and rest before competition.';
+        else if (psychStress > 70) insight = 'Psychological pressure is overwhelming. Amir may need help reducing demands and finding emotional outlets.';
+        else if (efficacy < 30) insight = 'Self-efficacy is very low. Small wins and compassionate feedback can help rebuild confidence.';
+        else if (perf < 30) insight = 'Performance is severely impacted. The system needs a reset: rest, medical check, and reduced expectations.';
+        else if (riskPct < 25 && perf > 70) insight = 'Amir is in a good zone. Maintain balanced training, nutrition, and emotional support.';
+        else if (protect > 70 && efficacy < 40) insight = 'High protection may be reducing autonomy. Gradual independence and self-advocacy could help.';
+        else insight = 'Small adjustments can shift the balance. Focus on one area at a time for sustainable change.';
+        insightText.textContent = insight;
+        
+        // Update chart
+        updateChart(panicPct, physPct, perfPct, distressPct, effPct, riskPct);
+        
+        console.log('[Simulation] Updated. Panic:', panicPct, 'Phys:', physPct, 'Perf:', perfPct, 'Distress:', distressPct, 'Eff:', effPct, 'Risk:', riskPct);
+        return { panicPct, physPct, perfPct, distressPct, effPct, riskPct };
+      } catch(e) {
+        console.error('[Simulation Error]', e);
+        return { panicPct: 0, physPct: 0, perfPct: 0, distressPct: 0, effPct: 0, riskPct: 0 };
+      }
+    }
+
+    // --- Chart management ---
+    function destroyChart() {
+      try {
+        if (chartInstance) {
+          chartInstance.destroy();
+          chartInstance = null;
+        }
+      } catch(e) {
+        console.warn('[Chart] Destroy error:', e);
+        chartInstance = null;
+      }
+    }
+
+    function switchChart(type) {
+      try {
+        currentChartType = type;
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        const tabMap = { radar: 'tabRadar', bar: 'tabBar', doughnut: 'tabDoughnut' };
+        const activeBtn = document.getElementById(tabMap[type]);
+        if (activeBtn) activeBtn.classList.add('active');
+        
+        setTimeout(() => {
+          computeOutcomes();
+        }, 100);
+      } catch(e) {
+        console.error('[Tab Switch Error]', e);
+      }
+    }
+    window.switchChart = switchChart;
+
+    function updateChart(panic, phys, perf, distress, eff, risk) {
+      try {
+        destroyChart();
+        
+        if (!canvas) {
+          console.warn('[Chart] Canvas not found');
+          return;
+        }
+        
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        
+        const labels = ['Panic Risk', 'Physical Symptoms', 'Performance', 'Emotional Distress', 'Self-Efficacy', 'Collapse Risk'];
+        const data = [panic, phys, perf, distress, eff, risk];
+        const colors = ['#ef4444', '#f97316', '#10b981', '#a855f7', '#06b6d4', '#eab308'];
+        
+        let config = {};
+        
+        if (currentChartType === 'radar') {
+          config = {
+            type: 'radar',
+            data: {
+              labels: labels,
+              datasets: [{
+                label: 'Current State',
+                data: data,
+                backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                borderColor: '#3b82f6',
+                pointBackgroundColor: colors,
+                pointBorderColor: '#fff',
+                pointRadius: 5,
+                borderWidth: 2
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                r: {
+                  beginAtZero: true,
+                  max: 100,
+                  ticks: { color: '#94a3b8', backdropColor: 'transparent', stepSize: 25 },
+                  grid: { color: 'rgba(148, 163, 184, 0.2)' },
+                  angleLines: { color: 'rgba(148, 163, 184, 0.2)' },
+                  pointLabels: { color: '#e2e8f0', font: { size: 11 } }
+                }
+              }
+            }
+          };
+        } else if (currentChartType === 'bar') {
+          config = {
+            type: 'bar',
+            data: {
+              labels: labels,
+              datasets: [{
+                label: 'Intensity (%)',
+                data: data,
+                backgroundColor: colors.map(c => c + 'CC'),
+                borderColor: colors,
+                borderWidth: 1,
+                borderRadius: 4
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                y: { beginAtZero: true, max: 100, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148, 163, 184, 0.15)' } },
+                x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } }
+              }
+            }
+          };
+        } else if (currentChartType === 'doughnut') {
+          // For doughnut, use first 5 indicators (excluding collapse risk as it's a composite)
+          const dLabels = ['Panic', 'Physical', 'Performance', 'Distress', 'Efficacy'];
+          const dData = [panic, phys, perf, distress, eff];
+          const dColors = ['#ef4444', '#f97316', '#10b981', '#a855f7', '#06b6d4'];
+          config = {
+            type: 'doughnut',
+            data: {
+              labels: dLabels,
+              datasets: [{
+                data: dData,
+                backgroundColor: dColors,
+                borderColor: '#1e293b',
+                borderWidth: 2
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: { color: '#94a3b8', padding: 10, font: { size: 11 } }
+                }
+              }
+            }
+          };
+        }
+        
+        chartInstance = new Chart(ctx, config);
+        console.log('[Chart] Created type:', currentChartType);
+      } catch(e) {
+        console.error('[Chart Update Error]', e);
+      }
+    }
+
+    // --- Scenario settings ---
+    function setScenario(name) {
+      try {
+        const scenarios = {
+          default: { heat: 40, fuel: 65, sleep: 55, load: 70, pressure: 75, suppress: 80, protect: 65, worth: 85 },
+          heat: { heat: 85, fuel: 40, sleep: 40, load: 75, pressure: 85, suppress: 85, protect: 70, worth: 90 },
+          rested: { heat: 30, fuel: 80, sleep: 90, load: 55, pressure: 50, suppress: 60, protect: 50, worth: 70 },
+          crisis: { heat: 80, fuel: 25, sleep: 20, load: 90, pressure: 95, suppress: 95, protect: 85, worth: 95 },
+          recovery: { heat: 30, fuel: 85, sleep: 85, load: 40, pressure: 40, suppress: 40, protect: 35, worth: 50 },
+          overprotect: { heat: 50, fuel: 70, sleep: 60, load: 60, pressure: 80, suppress: 85, protect: 95, worth: 90 }
+        };
+        
+        const s = scenarios[name] || scenarios.default;
+        sliders.heat.value = s.heat;
+        sliders.fuel.value = s.fuel;
+        sliders.sleep.value = s.sleep;
+        sliders.load.value = s.load;
+        sliders.pressure.value = s.pressure;
+        sliders.suppress.value = s.suppress;
+        sliders.protect.value = s.protect;
+        sliders.worth.value = s.worth;
+        
+        computeOutcomes();
+        console.log('[Scenario] Loaded:', name);
+      } catch(e) {
+        console.error('[Scenario Error]', e);
+      }
+    }
+    window.setScenario = setScenario;
+
+    // --- Event listeners ---
+    function init() {
+      try {
+        // Attach input events to all sliders
+        Object.values(sliders).forEach(slider => {
+          if (slider) {
+            slider.addEventListener('input', computeOutcomes);
+          }
+        });
+        
+        // Initial state
+        setScenario('default');
+        
+        // Handle resize
+        let resizeTimer;
+        window.addEventListener('resize', function() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function() {
+            if (chartInstance) {
+              chartInstance.resize();
+            }
+            computeOutcomes();
+          }, 250);
+        });
+        
+        console.log('[Init] Complete');
+      } catch(e) {
+        console.error('[Init Error]', e);
+      }
+    }
+
+    // Run on DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+  })();
+  </script>
+<script>window.parent.postMessage({ action: "ready" }, "*"); 
+ 
+window.console = new Proxy(console, {
+  get(target, prop) {
+    if (['log', 'warn', 'error'].includes(prop)) {
+      return new Proxy(target[prop], {
+        apply(fn, thisArg, args) {
+          fn.apply(thisArg, args);
+          window.parent.postMessage({ action: 'console', 
+            type: prop, 
+            args: args.map((arg) => {
+              try {
+                return JSON.stringify(arg).replace(/^["']|["']$/g, '');
+              } catch (e) {
+                return arg;
+              }
+            }) 
+          }, '*');
+        }
+      });
+    }
+    return target[prop];
+  }
+});
+</script></body>
+</html>
